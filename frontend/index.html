@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pool Image Processing Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-brand">
+        <div class="header-logo">P</div>
+        <div class="header-text">
+          <h1>Pool Image Processing Studio</h1>
+          <p class="subtitle">Apply AI and Non-AI transforms to your images</p>
+        </div>
+      </div>
+      <div class="header-status" id="api-status">
+        <span class="status-dot"></span>
+        <span>API Connected</span>
+      </div>
+    </header>
+
+    <div class="tab-bar">
+      <button id="add-tab-btn" class="tab-btn add-tab" title="New Tab">＋</button>
+      <div id="tabs-container"></div>
+    </div>
+
+    <div id="tab-content" class="tab-content">
+      <!-- Dynamic tab content rendered by app.js -->
+    </div>
+  </div>
+
+  <!-- Image Preview Modal -->
+  <div id="image-modal" class="image-modal hidden">
+    <div class="image-modal-backdrop"></div>
+    <div class="image-modal-content">
+      <div class="image-modal-header">
+        <span id="image-modal-title" style="color: var(--text-secondary); font-size: 0.9rem;"></span>
+        <button id="image-modal-close" class="image-modal-close" title="Close (Esc)">✕</button>
+      </div>
+      <div id="image-modal-viewport" class="image-modal-viewport">
+        <img id="image-modal-img" alt="Preview"/>
+      </div>
+      <div class="image-modal-hint">
+        <kbd>Scroll</kbd> to zoom &nbsp;•&nbsp; <kbd>Drag</kbd> to pan &nbsp;•&nbsp; <kbd>Esc</kbd> to close
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

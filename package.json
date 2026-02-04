@@ -1,0 +1,49 @@
+{
+  "name": "pool-image-processing",
+  "version": "1.0.0",
+  "description": "Pool Image Processing Application",
+  "author": "vk",
+  "main": "electron/main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder",
+    "build:win": "electron-builder --win",
+    "build:mac": "electron-builder --mac",
+    "build:linux": "electron-builder --linux",
+    "pack-backend": "cd backend && pyinstaller --onedir --name api-server app.py --add-data 'ai:ai' --add-data 'non_ai:non_ai' --add-data 'data:data' --add-data 'Models:Models' --add-data 'json_masks:json_masks'"
+  },
+  "build": {
+    "appId": "com.poolprocessing.app",
+    "productName": "Pool Image Processing",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "electron/**/*",
+      "frontend/**/*",
+      "backend/dist/**/*"
+    ],
+    "extraResources": [
+      {
+        "from": "backend/dist/api-server",
+        "to": "backend"
+      }
+    ],
+    "mac": {
+      "category": "public.app-category.utilities",
+      "icon": "assets/icon.svg"
+    },
+    "win": {
+      "target": "nsis",
+      "signAndEditExecutable": false
+    },
+    "linux": {
+      "target": "AppImage",
+      "icon": "assets/icon.svg"
+    }
+  },
+  "devDependencies": {
+    "electron": "28",
+    "electron-builder": "^24.9.0"
+  }
+}
